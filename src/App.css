@@ -1,0 +1,188 @@
+/* App-specific styles */
+
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.page-transition-exit {
+  opacity: 1;
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Neural network background animation */
+.neural-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.neural-node {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(0, 195, 255, 0.4);
+  border-radius: 50%;
+  animation: pulse-node 3s ease-in-out infinite;
+}
+
+.neural-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 195, 255, 0.2), transparent);
+  animation: fade-line 4s ease-in-out infinite;
+}
+
+@keyframes pulse-node {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes fade-line {
+  0%, 100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Upload zone styles */
+.upload-zone {
+  @apply relative border-2 border-dashed border-white/20 rounded-2xl p-12 text-center transition-all duration-300;
+}
+
+.upload-zone:hover {
+  @apply border-electric-blue/50 bg-electric-blue/5;
+  box-shadow: 0 0 40px rgba(0, 195, 255, 0.15);
+}
+
+.upload-zone.active {
+  @apply border-electric-blue bg-electric-blue/10;
+  box-shadow: 0 0 60px rgba(0, 195, 255, 0.25);
+}
+
+/* Progress bar animation */
+.progress-bar {
+  @apply h-1 bg-white/10 rounded-full overflow-hidden;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-gradient-to-r from-electric-blue to-electric-cyan rounded-full;
+  animation: progress-fill 2s ease-in-out infinite;
+}
+
+@keyframes progress-fill {
+  0% {
+    width: 0%;
+    margin-left: 0%;
+  }
+  50% {
+    width: 50%;
+    margin-left: 25%;
+  }
+  100% {
+    width: 0%;
+    margin-left: 100%;
+  }
+}
+
+/* Result card animation */
+.result-card {
+  @apply backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6;
+  animation: result-appear 0.6s ease-out;
+}
+
+@keyframes result-appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Confidence ring */
+.confidence-ring {
+  @apply relative;
+}
+
+.confidence-ring svg {
+  transform: rotate(-90deg);
+}
+
+.confidence-ring-circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 8;
+}
+
+.confidence-ring-progress {
+  fill: none;
+  stroke: url(#confidenceGradient);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+/* Input focus styles */
+.glass-input {
+  @apply backdrop-blur-xl bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 transition-all duration-300;
+}
+
+.glass-input:focus {
+  @apply bg-white/10 border-electric-blue/30;
+  box-shadow: 0 0 20px rgba(0, 195, 255, 0.1);
+}
+
+/* Disease card styles */
+.disease-card {
+  @apply backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 transition-all duration-300 cursor-pointer;
+}
+
+.disease-card:hover {
+  @apply bg-white/10 border-white/30;
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 195, 255, 0.15);
+}
+
+/* Workflow step */
+.workflow-step {
+  @apply relative flex flex-col items-center text-center;
+}
+
+.workflow-step::after {
+  content: '';
+  @apply absolute top-8 left-1/2 w-full h-0.5 bg-gradient-to-r from-electric-blue/50 to-transparent;
+  transform: translateX(50%);
+}
+
+.workflow-step:last-child::after {
+  display: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .workflow-step::after {
+    display: none;
+  }
+}
